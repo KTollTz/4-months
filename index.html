@@ -1308,7 +1308,7 @@ function initSynth(){
 btn.addEventListener('click',async()=>{
   on=!on; btn.setAttribute('aria-pressed',on); btn.setAttribute('aria-label',on?'ปิดเพลง':'เปิดเพลง');
   try{
-    if (fileOk){ if (on){ bgm.volume=.3; await bgm.play(); } else bgm.pause(); return; }
+    if (fileOk){ if (on){ bgm.volume=.06; await bgm.play(); } else bgm.pause(); return; }
     if (!AC) initSynth();
     if (on){ await AC.resume(); master.gain.setTargetAtTime(.55,AC.currentTime,.8); }
     else { master.gain.setTargetAtTime(0,AC.currentTime,.4); setTimeout(()=>{ if (!on) AC.suspend(); },1800); }
